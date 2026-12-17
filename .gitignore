@@ -1,0 +1,3 @@
+# Built binary
+/disk-usage-analyzer
+*.o

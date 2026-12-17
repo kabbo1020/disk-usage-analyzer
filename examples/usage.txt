@@ -1,0 +1,51 @@
+disk-usage-analyzer - usage examples
+====================================
+
+Build first:
+  make
+
+1. Scan the current folder
+--------------------------
+  ./disk-usage-analyzer
+
+2. Scan a specific folder (quote paths that contain spaces)
+-----------------------------------------------------------
+  ./disk-usage-analyzer ~/Downloads
+  ./disk-usage-analyzer "/home/user/My Documents"
+
+3. Find the 20 largest files, ignoring anything under 10 MB
+-----------------------------------------------------------
+  ./disk-usage-analyzer --top 20 --min-size 10MB ~/Downloads
+
+4. Check where space goes in a log directory
+--------------------------------------------
+  ./disk-usage-analyzer --top 15 /var/log
+
+5. JSON output for scripts
+--------------------------
+  ./disk-usage-analyzer --json . > report.json
+
+  # Largest file in bytes, using Python to read the JSON:
+  ./disk-usage-analyzer --json ~/Downloads | python3 -c \
+    "import json,sys; d=json.load(sys.stdin); print(d['largest_files'][0])"
+
+6. Scan a single file
+---------------------
+  ./disk-usage-analyzer ~/Videos/holiday.mp4
+
+7. Follow symbolic links (off by default; beware of cyclic links)
+-----------------------------------------------------------------
+  ./disk-usage-analyzer --follow-symlinks ~/projects
+
+8. Help and version
+-------------------
+  ./disk-usage-analyzer --help
+  ./disk-usage-analyzer --version
+
+Notes
+-----
+- The scan is read-only: nothing is created, modified, or deleted.
+- Unreadable folders print a warning to stderr and the scan continues.
+- "Directories" in the report includes the scanned root folder itself.
+- Exit codes: 0 = success, 1 = path cannot be accessed,
+  2 = invalid command-line options.
